@@ -1,0 +1,20 @@
+.btn {
+  background-color: #4b4038; /* สีน้ำตาลเข้ม (Dark Earth) */
+  color: white;
+  padding: 12px 30px;        /* ปุ่มยาวขึ้นนิดนึง ให้ดูแพง */
+  border: none;
+  border-radius: 50px;       /* วงรีแบบแคปซูล */
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 1px;       /* ระยะห่างตัวอักษร */
+  text-transform: uppercase; /* ตัวพิมพ์ใหญ่ทั้งหมด */
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(75, 64, 56, 0.2); /* เงานุ่มๆ */
+}
+
+.btn:hover {
+  background-color: #6d5d52; /* สีอ่อนลงตอนชี้ */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(75, 64, 56, 0.3);
+}

@@ -1,66 +1,72 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+import Button from '../components/Button';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div style={{ 
+      minHeight: '80vh',
+      display: 'flex', 
+      flexDirection: 'column', 
+      justifyContent: 'center', 
+      alignItems: 'center',
+      textAlign: 'center',
+      marginTop: '-50px',
+      position: 'relative', // ต้องมีอันนี้ เพื่อให้วางของซ้อนกันได้
+      overflow: 'hidden'    // กันไม่ให้วงกลมล้นจอ
+    }}>
+      
+      {/* --- ส่วนตกแต่ง (Background Blobs) --- */}
+      {/* วงกลมสีส้มจางๆ ทางซ้าย */}
+      <div style={{
+        position: 'absolute',
+        top: '20%',
+        left: '10%',
+        width: '300px',
+        height: '300px',
+        background: '#e6ccb2', // สีน้ำตาลอ่อน
+        borderRadius: '50%',
+        filter: 'blur(80px)',   // ทำให้เบลอๆ ฟุ้งๆ
+        zIndex: -1,             // ไปอยู่ข้างหลังสุด
+        opacity: 0.5
+      }}></div>
+
+      {/* วงกลมสีชมพูจางๆ ทางขวา */}
+      <div style={{
+        position: 'absolute',
+        bottom: '10%',
+        right: '15%',
+        width: '400px',
+        height: '400px',
+        background: '#eddcd2', // สีชมพูตุ่นๆ
+        borderRadius: '50%',
+        filter: 'blur(100px)',
+        zIndex: -1,
+        opacity: 0.6
+      }}></div>
+      {/* ----------------------------------- */}
+
+      {/* ... เนื้อหาเดิม (Copy อันเดิมมาวางตรงนี้ได้เลย) ... */}
+      <p style={{ fontSize: '12px', letterSpacing: '3px', textTransform: 'uppercase', color: '#8c8c8c', marginBottom: '20px' }}>
+        Premium Korean Skincare
+      </p>
+
+      <h1 style={{ fontSize: '64px', lineHeight: '1.1', color: '#3e362e', marginBottom: '30px', maxWidth: '800px' }}>
+        Discover <span style={{ fontStyle: 'italic', fontFamily: 'serif', color: '#a67c52' }}>pure</span> and <br />
+        radiant beauty.
+      </h1>
+
+      <p style={{ fontSize: '16px', color: '#666', maxWidth: '600px', marginBottom: '40px' }}>
+        คัดสรรสกินแคร์เกาหลีระดับพรีเมียม ด้วยส่วนผสมจากธรรมชาติ <br />
+        เพื่อผิวที่เปล่งประกายและสุขภาพดีในแบบของคุณ
+      </p>
+
+      <div style={{ display: 'flex', gap: '20px' }}>
+        <Button text="SHOP NOW" onClick={() => window.location.href='/products'} />
+        <button style={{ background: 'white', border: '1px solid #e0e0e0', padding: '12px 30px', borderRadius: '50px', fontSize: '14px', color: '#3e362e', cursor: 'pointer', letterSpacing: '1px', fontWeight: '500' }}>
+          CONTACT US
+        </button>
+      </div>
+
     </div>
   );
 }
